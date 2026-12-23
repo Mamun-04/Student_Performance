@@ -1,14 +1,14 @@
 # Student Performance Prediction
 
-This project aims to predict whether a student is likely to **fail** based on features such as parental education, support systems, and lifestyle choices. It uses the [UCI Student Performance Dataset](https://archive.ics.uci.edu/ml/datasets/Student+Performance), and employs machine learning with preprocessing techniques like SMOTE to handle class imbalance.
+This project aims to predict whether a student has **failed a class before** from features such as parental education, support systems, and lifestyle choices. It uses the [UCI Student Performance Dataset](https://archive.ics.uci.edu/ml/datasets/Student+Performance), and employs machine learning with preprocessing techniques like SMOTE to handle class imbalance.
 
 ---
 
 ## Dataset
 
 - Source: UCI Machine Learning Repository  
-- File used: `student-mat.csv`  `student-por.csv`
-- Total records: 649 students
+- Model: `student-por.csv` (649 students)
+- `student-mat.csv` is used only to compare final grades between subjects
 
 ---
 
@@ -60,14 +60,12 @@ A new binary target column `failed` was created from the `failures` column.
 
 Plots used:
 - Average grade (`G3`) vs. `studytime`
-- Boxplot of `G3` vs. `goout`
 - Countplot of `studytime` by `failed`
-- Correlation heatmap of features vs. grade
+- Boxplot of final grades in Maths vs. Portuguese
 
 Findings:
 - Higher `studytime` tends to correlate with better grades
-- Going out a lot generally corresponds with lower performance
-- Absences show weak negative correlation with final grade
+- With SMOTE, recall for past failures rises from 0.15 to 0.30, while precision falls from 0.50 to 0.33
 
 ---
 
